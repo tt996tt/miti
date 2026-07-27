@@ -1,0 +1,113 @@
+@font-face {
+  font-family: "Iansui";
+  src: url("fonts/Iansui-Regular (2).ttf");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #111;
+  font-family: "Iansui", "Microsoft JhengHei", sans-serif;
+}
+
+#game {
+  position: relative;
+  width: min(100vw, 520px);
+  background:black;
+  overflow: hidden;
+}
+
+#photo {
+  display: block;
+  width: 100%;
+  transition: opacity .25s ease;
+}
+
+#dialog {
+  position: absolute;
+  z-index: 1;
+  text-align: center;
+  font-size: clamp(18px, 4.2vw, 25px);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+#dialog.speech {
+  top: 35%;
+  left: 60%;
+  width: 37%;
+  color: #171717;
+}
+
+#dialog.bottom {
+  top: auto;
+  bottom: 12%;
+  left: 10%;
+  width: 80%;
+  color: #fff;
+}
+
+#bottomBar{
+position:absolute;
+left:0;
+bottom:0;
+
+width:100%;
+height:140px;
+
+background:black;
+
+z-index:0;
+}
+
+#buttons {
+  position: absolute;
+  bottom: 0%;
+  left: 0%;
+  width: 100%;
+  height: 140px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+button {
+  min-height: 60px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(16px, 3.8vw, 23px);
+  cursor: pointer;
+}
+
+button:hover, button:focus-visible {
+  color: #ffd6e7;
+  outline: 2px solid #ffd6e7;
+  outline-offset: -4px;
+}
+
+#gameover {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: 24px;
+  color: #fff;
+  text-align: center;
+  background: #0008;
+}
+
+#gameover.show { display: grid; }
+
+#gameover h1 { margin: 0 0 20px; font-size: clamp(28px, 7vw, 42px); }
+#gameover .happy { color: #ffb6d1; }
+#gameover button { background: #251721d9; border-radius: 8px; padding: 10px 25px; }
